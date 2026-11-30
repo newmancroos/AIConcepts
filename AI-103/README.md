@@ -1776,3 +1776,12 @@ An MCP connector is the client-side interface that sits inside your AI applicati
 	* **Step3 - Entity Extraction** : Extract Date, locations, people, organizations. Replace with structure tags. [DATE: VALUE].
 	* **Step4 - Key Phrase Extraction** : Exract main topics. Append to prompt as User mentioned these key topic ; [list]
     
+## Caching
+
+### Redis Data Structure
+- Redis stores data in structured like string (simple values), hashs (field-value maps), and lists (ordered sequences).
+	* **String** : Store a single value like "response" or serialized JSON - simple cache pattern.
+ 	* **Hashes** : Store multiple fields under one key like "request:abc123" containing "{"response" : "...", "tokens" : 150}".
+  	* **List** : Store ordered sequence for queue.
+ 
+   
