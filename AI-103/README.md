@@ -1785,3 +1785,21 @@ An MCP connector is the client-side interface that sits inside your AI applicati
   	* **List** : Store ordered sequence for queue.
  
    
+### Connecting from Python
+- You connect to Azure redis from python using the **redis** library with a connection string
+ 	* **Installation** :  **pip install redis** installs the client library for all redis operations.
+  	* **Connection** : **client = redis.Redis(host = 'mycache.redis.cache.windows.net', port=6379, password='key;)**
+  	*  **Manage Identity Alternative** : Azure Redis now support Microsoft Entra Id authentication - use '**DefaultAzureCredential()**'
+
+### The Cache - Aside Pattern
+- Cache-aside is a pattern where your code checks the cache before calling the expensive operation.
+	* **Step One - Check Cache** : **cached = client.get(cache_key)** - if found, return immediately
+ 	* **Step Two - Compute** :  If not found, call the expensive operation (embedding, LLM).
+  	* **Step Three - Store** : **client.setx(cache_key, ttl, result)**  stores result with expiration time.
+
+### Cache Embeddings - Avoiding Repeated vector Generation
+-
+	* **Embedding Cache Flow** : User uploads document -- Generate embedding  -- store in Redis with TTL.
+	* **Reuse** : Another user searches with same text -- Redis returns cached embedding instantly
+	* **Cache Hit Impact** : 500ms embedding generation becomes 2ms cache read -- 250x faster.
+     
